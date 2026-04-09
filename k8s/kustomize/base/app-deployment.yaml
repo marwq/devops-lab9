@@ -16,6 +16,7 @@ spec:
       containers:
         - name: app
           image: flask-app:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 8080
           env:
