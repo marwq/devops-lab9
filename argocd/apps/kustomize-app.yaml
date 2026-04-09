@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kustomize-app
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: lab9
+  source:
+    repoURL: https://github.com/marwq/devops-lab9.git
+    targetRevision: main
+    path: k8s/kustomize/overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: lab8
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

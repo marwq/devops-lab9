@@ -1,0 +1,43 @@
+replicaCount: 2
+
+image:
+  repository: flask-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: app.local
+
+app:
+  port: 8080
+
+existingSecret: db-secret
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+postgres-chart:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+  database:
+    name: appdb
+    user: appuser
+    password: apppass
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
