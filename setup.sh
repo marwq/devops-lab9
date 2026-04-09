@@ -26,16 +26,16 @@ kubectl cluster-info || { echo "ERROR: Cluster not reachable. Run minikube start
 
 # ---- 3. Build Flask app image in minikube ----
 echo ""
-echo "[3/7] Building Flask app image in minikube..."
-eval $(minikube docker-env)
+echo "[3/7] Building Flask app image and loading into minikube..."
 docker build -t flask-app:latest ./app/
-echo "  Image built successfully."
+minikube image load flask-app:latest
+echo "  Image loaded into minikube successfully."
 
 # ---- 4. Install ArgoCD ----
 echo ""
 echo "[4/7] Installing ArgoCD..."
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side=true -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 echo "  Waiting for ArgoCD server to be ready..."
 kubectl rollout status deployment argocd-server -n argocd --timeout=300s
 
